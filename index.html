@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfcff">
+  <title>Filing · AI workspace for insurance filings</title>
+  <meta name="description" content="Ask questions about insurance filings. Compare rate changes, check decisions, and open the exact pages behind the answer.">
+  <link rel="canonical" href="https://prahaasnukala.com/">
+  <link rel="icon" href="./filing.svg">
+  <link rel="preload" href="./fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./landing.js"></script>
+  <link rel="stylesheet" href="./landing.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 34 34" fill="currentColor" stroke="none">
+      <path d="M2 9 18 1h15L17 9zm0 4 16-1h13L15 20H2zm0 10h13L2 33z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.7q0-2 1.8-1L21 11q1.6 1 0 2L7.8 20.3Q6 21.3 6 19.3Z" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <!-- The miniature exhibits share a paper silhouette and distinct printed details. -->
+    <g id="sheet">
+      <path d="M-38-50H21L38-33V48Q38 51 35 51H-35Q-38 51-38 48Z" fill="#fff" stroke="#a9bee9"/>
+      <path d="M21-50v14q0 3 3 3h14Z" fill="#dae6ff" stroke="#b1c7f4"/>
+      <path d="M-28-36H6" stroke="#315fae" stroke-width="4"/>
+      <path d="M-28-27h51m-51 5h43M-28 33h55m-55 5h38" stroke-width="2" stroke="#bdd0f5"/>
+    </g>
+    <g id="memo">
+      <use href="#sheet"/>
+      <path d="M-28-12H27m-55 6h43m-43 6h52m-52 6h48m-48 6h53m-53 6H4" stroke-width="2.8" stroke="#9eb9ed"/>
+    </g>
+    <g id="bars">
+      <use href="#sheet"/>
+      <path d="M-24 26V8m12 18V-4M0 26V4m12 22V-8m12 34V-14" stroke="#5483e8" stroke-width="7"/>
+      <path d="M-12 26V-4m24 30V-8" stroke="#a3bff6" stroke-width="7"/>
+    </g>
+    <g id="graph">
+      <use href="#sheet"/>
+      <path d="M-28 14-15 3-6 7 5-6 14-1 28-13V24H-28" fill="#e4eeff"/>
+      <path d="M-28 14-15 3-6 7 5-6 14-1 28-13" stroke="#4678ec" stroke-width="2.7" fill="none"/>
+      <path d="M-28 25h56" stroke="#b7cbec"/>
+    </g>
+    <g id="report">
+      <use href="#sheet"/>
+      <path d="M-28-13h56v7h-56Z" fill="#7b9fef"/>
+      <path d="M-28 0h56m-56 7h56m-56 7h56m-56 7h56M-4-6v32M13-6v32" stroke="#c8d7f5" stroke-width="2"/>
+      <circle cx="21" cy="28" r="13" stroke="#4c7dec" fill="#f2f7ff" stroke-width="2"/>
+      <path d="m15 28 4 4 8-9" fill="none" stroke="#4c7dec" stroke-width="2.4"/>
+    </g>
+  </svg>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Filing</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="main-links" aria-label="Menu" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+    <nav id="main-links" aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#monitoring">Carrier alerts</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="signin" href="https://app.prahaasnukala.com/sign-in">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="sky" aria-hidden="true">
+        <img src="./austin.webp" fetchpriority="high" alt="" width="1942" height="809">
+      </div>
+      <div class="flights" aria-hidden="true">
+        <svg class="west" viewBox="0 0 440 500" preserveAspectRatio="none" overflow="visible">
+          <path class="trail" d="M-64 202C86 222 82 36 173 90S140 515 670 500"/>
+          <g class="flight"><use href="#bars"/></g>
+          <g class="flight"><use href="#memo"/></g>
+          <g class="flight"><use href="#report"/></g>
+          <g class="flight"><use href="#graph"/></g>
+        </svg>
+        <svg class="east" viewBox="0 0 440 500" preserveAspectRatio="none" overflow="visible">
+          <path class="trail" d="M504 126C344 26 294 116 253 228S188 515 -230 500"/>
+          <g class="flight"><use href="#graph"/></g>
+          <g class="flight"><use href="#bars"/></g>
+          <g class="flight"><use href="#memo"/></g>
+          <g class="flight"><use href="#report"/></g>
+        </svg>
+      </div>
+      <h1 id="headline">Indexing the world’s<br>insurance filings.</h1>
+      <p>Filing is an AI agent workspace for insurance research. Ask about rate changes, compare carriers, and check the original filings.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://app.prahaasnukala.com/sign-in">Open workspace <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn more" href="#research">How it works <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <div class="globe" aria-hidden="true"><canvas width="560" height="560"></canvas></div>
+      <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    </section>
+
+    <section class="feature wrap" id="research" aria-labelledby="research-title">
+      <div class="illustration archive" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <g><use href="#graph"/></g>
+          <g><use href="#report"/></g>
+          <g><use href="#bars"/></g>
+        </svg>
+      </div>
+      <div>
+        <h2 id="research-title">Did the rate increase go through?</h2>
+        <p>A carrier can request a rate increase and never put it into effect. Ask Filing what the regulator decided. Your agent checks the filing and any available exhibits or orders, then cites the pages it used.</p>
+        <p>Follow up with “When did it take effect?” or “Which territories changed?” Filing keeps the same records in view.</p>
+      </div>
+    </section>
+
+    <section class="feature wrap" id="monitoring" aria-labelledby="monitoring-title">
+      <div class="illustration lighthouse" aria-hidden="true"><div class="light"></div></div>
+      <div>
+        <h2 id="monitoring-title">Keep an eye on the carriers you follow.</h2>
+        <p>Build a private watchlist. When the index updates, see new filings and changes to existing records for those insurers.</p>
+        <p>One carrier can file several rate cuts in a quarter. Compare the number of filings with the number of insurers to see how widespread a change is.</p>
+      </div>
+    </section>
+
+    <section class="feature wrap" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="illustration house" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <path d="M209 54q-9-8 0-18t-2-20M214 53q-7-6 0-14t1-15"/>
+        </svg>
+      </div>
+      <div>
+        <h2 id="scenarios-title">What could change at renewal?</h2>
+        <p>A statewide average tells you little about one household’s premium. Compare two pricing plans across 25 sample policies. Adjust the renewal share or cap the increase per policy to see who pays more and by how much.</p>
+        <p>Save your assumptions with the results so someone else can run the same comparison.</p>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq">
+      <h2>Questions</h2>
+      <div>
+        <details>
+          <summary>Which filings can I search?</summary>
+          <p>Search indexed property and casualty rate filings by insurer, product, or SERFF tracking number. We’re building the index one market at a time. Your workspace shows which records it covers and when they were last updated.</p>
+        </details>
+        <details>
+          <summary>Can I check the original documents?</summary>
+          <p>Yes. Open a citation to see the filing record or the page of an indexed exhibit or order. When the index has only a summary record, you can check the reported figures there.</p>
+        </details>
+        <details>
+          <summary>Can I work with my own documents?</summary>
+          <p>Attach a text-based PDF, CSV, Markdown, or plain-text file and ask your agent to compare it with a filing. You can come back to a saved conversation and pick up where you left off.</p>
+        </details>
+        <details>
+          <summary>How do I get access?</summary>
+          <p><a href="https://app.prahaasnukala.com/access#request">Request access</a> or ask your workspace administrator for an invitation. If you already have access, <a href="https://app.prahaasnukala.com/sign-in">sign in</a> with your invited account or one-time code.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Filing</a>
+      <a href="#research">Research</a><a href="#monitoring">Carrier alerts</a><a href="#scenarios">Scenarios</a><a href="#faq">FAQ</a>
+      <a href="https://app.prahaasnukala.com/sign-in">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

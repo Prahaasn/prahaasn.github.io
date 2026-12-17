@@ -1,0 +1,255 @@
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("./fonts/source-serif-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --blue: #2758e5;
+  --ink: #101c35;
+  --gray: #52617a;
+  --line: #dfe6f2;
+  --serif: "Source Serif", Georgia, serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden], .symbols { display: none !important; }
+body, h1, h2, p, figure { margin: 0; }
+body { background: linear-gradient(#fbfcff, #fff 700px); }
+a { text-decoration: none; color: inherit; }
+button { background: none; padding: 0; font: inherit; color: inherit; border: 0; cursor: pointer; }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+a:hover, button:hover, summary:hover { color: var(--blue); }
+:is(button, a, .brand) svg {
+  width: 1.1em; height: 1.1em; flex-shrink: 0; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+}
+.wrap { width: min(87%, 1216px); margin-inline: auto; }
+.mast, .mast nav, .brand, .signin, .actions, .btn, footer .wrap, footer a {
+  display: flex; align-items: center;
+}
+.mast, footer .wrap { justify-content: space-between; height: 86px; font-weight: 500; font-size: 14px; }
+.mast nav { gap: 38px; }
+.brand { gap: 9px; font-size: 28px; font-weight: 660; letter-spacing: -.055em; }
+.brand svg { color: var(--blue); }
+.signin { border: 1px solid #c5cede; background: white; padding: 9px 17px; gap: 12px; border-radius: 24px; }
+.signin:hover, .more:hover { border-color: var(--blue); }
+.hero {
+  --diameter: clamp(164px, 14vw, 246px);
+  --shore: 38px;
+  position: relative; text-align: center; isolation: isolate;
+  padding: clamp(48px, 5vw, 84px) 16px var(--shore);
+}
+.sky, .flights { position: absolute; z-index: -1; width: 100%; pointer-events: none; overflow: hidden; left: 0; }
+.sky {
+  bottom: 0;
+  height: clamp(450px, 42vw, 780px);
+  mask-image: linear-gradient(transparent, #000 25%, #000 84%, transparent);
+}
+.sky img { display: block; width: 100%; height: 100%; }
+.flights { inset-block: 0; }
+.flights svg { position: absolute; width: 31%; height: calc(100% - var(--shore) - var(--diameter) / 2); top: 0; }
+.west { left: 0; }
+.east { right: 0; }
+.trail { fill: none; stroke: #a6bff5; stroke-width: 1.45; stroke-dasharray: 5 6; }
+.flight {
+  offset-path: path("M-64 202C86 222 82 36 173 90S140 515 670 500");
+  offset-rotate: 0deg;
+  animation: arrive 16s linear infinite;
+  filter: drop-shadow(1px 7px 7px #29499b1f);
+}
+.flight use { transform: scaleY(var(--paper-scale, 1)); }
+.east .flight {
+  offset-path: path("M504 126C344 26 294 116 253 228S188 515 -230 500");
+  animation-duration: 18s;
+}
+.west g:nth-of-type(1) { animation-delay: -4.8s; }
+.west g:nth-of-type(2) { animation-delay: -1s; }
+.west g:nth-of-type(3) { animation-delay: -9s; }
+.east g:nth-of-type(1) { animation-delay: -3s; }
+.east g:nth-of-type(2) { animation-delay: -7.5s; }
+.east g:nth-of-type(3) { animation-delay: -12s; }
+.west g:nth-of-type(4) { animation-delay: -13s; }
+.east g:nth-of-type(4) { animation-delay: -16.5s; }
+@keyframes arrive {
+  0% { offset-distance: 0%; transform: rotate(24deg) scale(.5); opacity: 0; }
+  14% { opacity: .75; transform: rotate(14deg) scale(.64); }
+  34% { transform: rotate(-21deg) scale(1); opacity: 1; }
+  48% { transform: rotate(-8deg) scale(.94); }
+  64% { transform: rotate(22deg) scale(.8); opacity: 1; }
+  83% { transform: rotate(-14deg) scale(.66); opacity: .9; }
+  100% { offset-distance: 100%; transform: rotate(13deg) scale(.3); opacity: 0; }
+}
+
+.motion {
+  position: absolute; bottom: 28px; right: 2.3%; width: 36px; height: 36px;
+  border-radius: 50%; border: 1px solid #c8d7ed; background: #fffe;
+  display: grid; place-items: center;
+}
+h1, .feature h2, .faq h2 { font: 475 clamp(56px, 6.45vw, 103px)/1.01 var(--serif); letter-spacing: -.058em; }
+.hero p {
+  margin: 24px auto 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.55;
+  max-width: 32em; letter-spacing: -.022em; color: #45536b; text-wrap: balance;
+}
+.actions { margin-top: 32px; justify-content: center; gap: 13px; }
+.btn {
+  border: 1px solid #ccd4e2; border-radius: 30px; padding: 0 23px; height: 52px;
+  font-size: 15px; letter-spacing: -.018em; font-weight: 550; background: white;
+  gap: 10px; box-shadow: 0 2px 4px #12285c0a; transition: .2s var(--ease);
+}
+.primary {
+  color: white; background: var(--blue); border-color: #2351d2;
+  box-shadow: inset 0 1px 2px #ffffff59, 0 3px 7px #1438c026;
+}
+.primary:hover { color: white; background: #1947ce; box-shadow: 0 5px 16px #1438c045; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.more svg { width: 16px; height: 16px; }
+
+.globe {
+  position: relative; width: var(--diameter); aspect-ratio: 1;
+  margin: clamp(42px, 3.6vw, 64px) auto 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #f4f9ff 52%, #d6e6ff);
+  box-shadow: inset 0 0 0 1px #bcd2fb, 0 12px 36px #285bf310;
+}
+.globe::before {
+  content: ""; position: absolute; inset: 24%; background: url("./filing.svg") center / contain no-repeat;
+}
+.globe.ready::before { display: none; }
+.globe canvas { width: 100%; height: 100%; display: block; transform: rotate(-14deg); }
+.globe::after {
+  content: ""; position: absolute; inset: 36% -20%; border: 1px solid #6090ef;
+  border-top-color: transparent; border-radius: 50%; transform: rotate(-16deg);
+}
+.feature, .faq {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: 8%; padding-block: clamp(70px, 7.5vw, 132px); max-width: 1090px;
+}
+.feature + .feature { border-top: 1px solid var(--line); }
+.feature h2, .faq h2 { font-size: clamp(40px, 4vw, 62px); text-wrap: balance; line-height: 1.07; }
+.feature p, .faq p { color: var(--gray); font-size: clamp(16px, 1.22vw, 19px); letter-spacing: -.017em; line-height: 1.68; }
+.feature p { margin-top: 20px; max-width: 48ch; }
+.illustration {
+  position: relative; width: min(82%, 370px); justify-self: center; aspect-ratio: 1;
+  background: url("./engravings.webp") 0 center / 300% auto no-repeat;
+  mix-blend-mode: multiply;
+}
+.illustration svg { width: 100%; display: block; overflow: visible; }
+.archive svg { clip-path: polygon(0 -50%, 100% -50%, 100% 28%, 62% 37%, 10% 32%, 0 35%); }
+.archive g { animation: collect 6s var(--ease) infinite; opacity: 0; }
+.archive g:nth-child(2) { animation-delay: -2s; }
+.archive g:nth-child(3) { animation-delay: -4s; }
+@keyframes collect {
+  0% { transform: translate(65px,-26px) rotate(-25deg) scale(.5); opacity: 0; }
+  18% { transform: translate(124px,12px) rotate(16deg) scale(.74); opacity: 1; }
+  44% { transform: translate(157px,132px) rotate(4deg) scale(.8); opacity: 1; }
+  45%, 100% { transform: translate(157px,150px); opacity: 0; }
+}
+.lighthouse { order: 1; background-position: center; }
+.light {
+  position: absolute; top: 12.5%; left: 50%; width: 72%; height: 18%;
+  transform-origin: left center; clip-path: polygon(0 43%,100% 0,100% 100%,0 57%);
+  background: linear-gradient(90deg, #638cf58c, transparent);
+  animation: sweep 7s ease-in-out infinite;
+}
+@keyframes sweep {
+  0%,100% { transform: scaleX(-1); }
+  50% { transform: scaleX(1); }
+}
+.house { background-position: right; }
+.house path {
+  stroke: #7394ec; stroke-width: 1.3; fill: none; stroke-linecap: round;
+  stroke-dasharray: 24 60; animation: smoke 4.5s ease-out infinite;
+}
+@keyframes smoke {
+  from { stroke-dashoffset: 22; opacity: .8; }
+  to { stroke-dashoffset: -55; opacity: 0; }
+}
+body:not(.animated) *, .paused *, .offscreen * { animation-play-state: paused !important; }
+.menu { display: none; }
+.faq { border-top: 1px solid var(--line); align-items: start; grid-template-columns: 35% 1fr; padding-bottom: 124px; }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding-block: 23px; font-size: 18px; letter-spacing: -.03em; font-weight: 510; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 24px; font-weight: 370; }
+details[open] summary::after { content: "−"; }
+.faq a { text-decoration: underline; }
+.faq p { padding: 0 36px 24px 0; }
+footer { border-top: 1px solid var(--line); background: #f8faff; }
+footer .wrap { height: 132px; gap: 30px; justify-content: start; }
+footer a { gap: 6px; }
+footer .brand { margin-right: auto; }
+
+@media (max-width: 1080px) {
+  .mast nav { gap: 23px; }
+  .hero p { max-width: 27em; }
+  .flights svg { width: 26%; }
+  .wrap { width: 90%; }
+}
+@media (max-width: 800px) {
+  .mast { height: 74px; }
+  .mast nav { gap: 14px; font-size: 13px; }
+  .brand { font-size: 24px; gap: 6px; }
+  h1 { font-size: 7.6vw; }
+  .hero { --shore: 25px; padding-top: 47px; }
+  .hero p { font-size: 16px; max-width: 24em; }
+  .sky { height: 346px; }
+  .flights { top: auto; height: 282px; }
+  .flights svg { width: 30%; }
+  .motion { width: 32px; height: 32px; bottom: 14px; }
+  .feature, .faq { gap: 5%; padding-block: 72px; }
+  .feature { grid-template-columns: 40% 1fr; }
+  #monitoring { grid-template-columns: 1fr 40%; }
+  .illustration { width: 100%; }
+  footer .wrap { flex-wrap: wrap; gap: 16px; font-size: 13px; }
+}
+@media (max-width: 660px) {
+  .mast { position: relative; z-index: 2; }
+  .mast .signin { margin-left: auto; font-size: 13px; padding: 8px 14px; }
+  .menu { order: 1; display: grid; place-items: center; width: 40px; height: 40px; margin-left: 7px; }
+  .menu svg { width: 22px; height: 22px; }
+  .mast nav { display: none; }
+  .mast nav.open {
+    display: grid; gap: 0; position: absolute; top: 64px; right: 0; min-width: 190px;
+    border: 1px solid var(--line); border-radius: 14px; background: white;
+    padding: 6px; box-shadow: 0 15px 34px #0b327321;
+  }
+  .mast nav a { padding: 12px; }
+  .hero { --diameter: 23vw; --shore: 36px; padding: 38px 10px var(--shore); }
+  h1 { font-size: 9.8vw; line-height: 1.06; }
+  .hero p { margin-top: 18px; max-width: min(94%, 390px); font-size: 15px; }
+  .actions { gap: 8px; margin-top: 24px; }
+  .btn { padding: 0 15px; height: 46px; font-size: 13px; gap: 6px; }
+  .sky { height: clamp(226px, 60vw, 310px); }
+  .globe { margin-top: 78px; }
+  .flights { height: calc(23vw + 110px); }
+  .flights svg { width: 33%; }
+  .motion { bottom: 6px; right: 5%; }
+  .feature, #monitoring, .faq { grid-template-columns: 1fr; gap: 28px; width: 86%; padding-block: 54px; }
+  .illustration { order: 0; width: min(58vw, 265px); }
+  .feature h2, .faq h2 { font-size: clamp(36px, 9vw, 46px); }
+  .feature p { margin-top: 16px; }
+  .faq { gap: 14px; }
+  summary { font-size: 16px; }
+  footer .wrap { padding-block: 24px; height: auto; gap: 14px; }
+  footer .brand { width: 100%; }
+}
+@media (max-width: 360px) {
+  .btn { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
+  .motion { display: none; }
+}
