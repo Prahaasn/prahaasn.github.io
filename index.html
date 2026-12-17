@@ -1,165 +1,84 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfcff">
-  <title>Filing · AI workspace for insurance filings</title>
-  <meta name="description" content="Ask questions about insurance filings. Compare rate changes, check decisions, and open the exact pages behind the answer.">
-  <link rel="canonical" href="https://prahaasnukala.com/">
-  <link rel="icon" href="./filing.svg">
-  <link rel="preload" href="./fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="./landing.js"></script>
-  <link rel="stylesheet" href="./landing.css">
-</head>
-<body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="logo" viewBox="0 0 34 34" fill="currentColor" stroke="none">
-      <path d="M2 9 18 1h15L17 9zm0 4 16-1h13L15 20H2zm0 10h13L2 33z"/>
-    </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.7q0-2 1.8-1L21 11q1.6 1 0 2L7.8 20.3Q6 21.3 6 19.3Z" stroke="none"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
-    <!-- The miniature exhibits share a paper silhouette and distinct printed details. -->
-    <g id="sheet">
-      <path d="M-38-50H21L38-33V48Q38 51 35 51H-35Q-38 51-38 48Z" fill="#fff" stroke="#a9bee9"/>
-      <path d="M21-50v14q0 3 3 3h14Z" fill="#dae6ff" stroke="#b1c7f4"/>
-      <path d="M-28-36H6" stroke="#315fae" stroke-width="4"/>
-      <path d="M-28-27h51m-51 5h43M-28 33h55m-55 5h38" stroke-width="2" stroke="#bdd0f5"/>
-    </g>
-    <g id="memo">
-      <use href="#sheet"/>
-      <path d="M-28-12H27m-55 6h43m-43 6h52m-52 6h48m-48 6h53m-53 6H4" stroke-width="2.8" stroke="#9eb9ed"/>
-    </g>
-    <g id="bars">
-      <use href="#sheet"/>
-      <path d="M-24 26V8m12 18V-4M0 26V4m12 22V-8m12 34V-14" stroke="#5483e8" stroke-width="7"/>
-      <path d="M-12 26V-4m24 30V-8" stroke="#a3bff6" stroke-width="7"/>
-    </g>
-    <g id="graph">
-      <use href="#sheet"/>
-      <path d="M-28 14-15 3-6 7 5-6 14-1 28-13V24H-28" fill="#e4eeff"/>
-      <path d="M-28 14-15 3-6 7 5-6 14-1 28-13" stroke="#4678ec" stroke-width="2.7" fill="none"/>
-      <path d="M-28 25h56" stroke="#b7cbec"/>
-    </g>
-    <g id="report">
-      <use href="#sheet"/>
-      <path d="M-28-13h56v7h-56Z" fill="#7b9fef"/>
-      <path d="M-28 0h56m-56 7h56m-56 7h56m-56 7h56M-4-6v32M13-6v32" stroke="#c8d7f5" stroke-width="2"/>
-      <circle cx="21" cy="28" r="13" stroke="#4c7dec" fill="#f2f7ff" stroke-width="2"/>
-      <path d="m15 28 4 4 8-9" fill="none" stroke="#4c7dec" stroke-width="2.4"/>
-    </g>
-  </svg>
-  <header class="mast wrap">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Filing</a>
-    <button type="button" class="menu" aria-expanded="false" aria-controls="main-links" aria-label="Menu" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
-    </button>
-    <nav id="main-links" aria-label="Main">
-      <a href="#research">Research</a>
-      <a href="#monitoring">Carrier alerts</a>
-      <a href="#scenarios">Scenarios</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="signin" href="https://app.prahaasnukala.com/sign-in">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="headline">
-      <div class="sky" aria-hidden="true">
-        <img src="./austin.webp" fetchpriority="high" alt="" width="1942" height="809">
-      </div>
-      <div class="flights" aria-hidden="true">
-        <svg class="west" viewBox="0 0 440 500" preserveAspectRatio="none" overflow="visible">
-          <path class="trail" d="M-64 202C86 222 82 36 173 90S140 515 670 500"/>
-          <g class="flight"><use href="#bars"/></g>
-          <g class="flight"><use href="#memo"/></g>
-          <g class="flight"><use href="#report"/></g>
-          <g class="flight"><use href="#graph"/></g>
-        </svg>
-        <svg class="east" viewBox="0 0 440 500" preserveAspectRatio="none" overflow="visible">
-          <path class="trail" d="M504 126C344 26 294 116 253 228S188 515 -230 500"/>
-          <g class="flight"><use href="#graph"/></g>
-          <g class="flight"><use href="#bars"/></g>
-          <g class="flight"><use href="#memo"/></g>
-          <g class="flight"><use href="#report"/></g>
-        </svg>
-      </div>
-      <h1 id="headline">Indexing the world’s<br>insurance filings.</h1>
-      <p>Filing is an AI agent workspace for insurance research. Ask about rate changes, compare carriers, and check the original filings.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://app.prahaasnukala.com/sign-in">Open workspace <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn more" href="#research">How it works <svg aria-hidden="true"><use href="#down"/></svg></a>
-      </div>
-      <div class="globe" aria-hidden="true"><canvas width="560" height="560"></canvas></div>
-      <button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-    </section>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filing</title>
+<link rel="canonical" href="https://prahaasnukala.com/">
+<meta name="description" content="Texas competitor rate filings in one place. Ask about these filings, then see what the same change does to your book.">
+<link rel="icon" href="/filing.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="/landing.css?v=2">
+</head><body>
+<div class="wrap">
+<nav><a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4h20l-4 4H3zm0 6h15l-4 4H3zm0 6h9l-5 5H3z"/></svg>Filing</a>
+<div class="links"><a href="#feed">Filings</a><a href="#ask">Ask</a><a href="#dislocation">Dislocation</a></div>
+<div class="navr"><a href="https://app.prahaasnukala.com/sign-in">Sign in</a><a class="btn" href="https://app.prahaasnukala.com/access#request">Request access</a></div></nav>
 
-    <section class="feature wrap" id="research" aria-labelledby="research-title">
-      <div class="illustration archive" aria-hidden="true">
-        <svg viewBox="0 0 300 300">
-          <g><use href="#graph"/></g>
-          <g><use href="#report"/></g>
-          <g><use href="#bars"/></g>
-        </svg>
-      </div>
-      <div>
-        <h2 id="research-title">Did the rate increase go through?</h2>
-        <p>A carrier can request a rate increase and never put it into effect. Ask Filing what the regulator decided. Your agent checks the filing and any available exhibits or orders, then cites the pages it used.</p>
-        <p>Follow up with “When did it take effect?” or “Which territories changed?” Filing keeps the same records in view.</p>
-      </div>
-    </section>
+<section class="hero" id="top">
+ <div>
+  <div class="idx fadein"><span class="lab">01</span><span class="r"></span><span class="lab">Rate filing intelligence</span></div>
+  <h1><span class="ln"><span>Know every rate</span></span><span class="ln"><span>filing <em>before</em> you</span></span><span class="ln"><span>file yours.</span></span></h1>
+  <p class="sub">Texas competitor filings in one place. Ask it anything, then see what the same change does to your book.</p>
+  <div class="cta"><a class="btn lg" href="https://app.prahaasnukala.com/access#request">Request access</a><a class="ghost" href="#ask">See it work ↓</a></div>
+  <div class="note"><span class="dot"></span><span class="lab">Texas filings &nbsp;·&nbsp; November 2026</span></div>
+ </div>
+ <div class="fc" id="feed">
+  <div class="fhead"><span class="lab">Featured filing</span><span class="lab" id="fn">1 of 3</span></div>
+  <div class="fbody" id="fbody"></div>
+  <div class="fdots" id="fdots"><i class="on"></i><i></i><i></i></div>
+ </div>
+</section>
 
-    <section class="feature wrap" id="monitoring" aria-labelledby="monitoring-title">
-      <div class="illustration lighthouse" aria-hidden="true"><div class="light"></div></div>
-      <div>
-        <h2 id="monitoring-title">Keep an eye on the carriers you follow.</h2>
-        <p>Build a private watchlist. When the index updates, see new filings and changes to existing records for those insurers.</p>
-        <p>One carrier can file several rate cuts in a quarter. Compare the number of filings with the number of insurers to see how widespread a change is.</p>
-      </div>
-    </section>
+<div class="figs rv">
+ <div class="fig"><div class="lab">Featured insurers</div><div class="v" data-n="3">0</div></div>
+ <div class="fig"><div class="lab">Avg filed change</div><div class="v"><span>+7.8</span><small>%</small></div></div>
+ <div class="fig"><div class="lab">Source records</div><div class="v"><span data-n="3">0</span></div></div>
+ <div class="fig"><div class="lab">Sample book policies</div><div class="v"><span data-n="4200">0</span></div></div>
+</div>
 
-    <section class="feature wrap" id="scenarios" aria-labelledby="scenarios-title">
-      <div class="illustration house" aria-hidden="true">
-        <svg viewBox="0 0 300 300">
-          <path d="M209 54q-9-8 0-18t-2-20M214 53q-7-6 0-14t1-15"/>
-        </svg>
-      </div>
-      <div>
-        <h2 id="scenarios-title">What could change at renewal?</h2>
-        <p>A statewide average tells you little about one household’s premium. Compare two pricing plans across 25 sample policies. Adjust the renewal share or cap the increase per policy to see who pays more and by how much.</p>
-        <p>Save your assumptions with the results so someone else can run the same comparison.</p>
-      </div>
-    </section>
+<section class="sec" id="ask">
+ <div class="rv"><div class="idx m0"><span class="lab">02</span><span class="r"></span><span class="lab">Ask</span></div>
+ <h2>Ask it the way you'd ask an analyst.</h2><p class="s">Plain questions. Exact figures. Every answer cites its filing.</p></div>
+ <div class="card rv" id="chat">
+  <div class="q"><span class="lab who">You</span><span class="t"><span id="qt"></span><span class="caret" id="caret"></span></span></div>
+  <div class="a first"><span class="lab who accent">Filing</span><div class="grow">
+   <div class="think" id="think" hidden><i></i><i></i><i></i></div>
+   <div id="ans" hidden>
+    <p class="lead step-in">Across these three filings, the average change was <b>+7.8%</b>. Arbor Reciprocal Exchange Company filed the largest increase at <b>+10.5%</b>.</p>
+    <table><thead><tr class="step-in"><th>Carrier</th><th class="n">Change</th><th class="n">Filed</th></tr></thead>
+    <tbody id="filing-rows"></tbody></table>
+    <div class="src step-in" id="sources"></div>
+   </div>
+  </div></div>
+  <div class="more" id="more"></div>
+  <form class="ask" id="askf"><input id="askq" placeholder="Ask about these filings" autocomplete="off" aria-label="Ask a question"><button type="submit">Ask</button></form>
+  <div class="sugs" id="sugs"><button type="button">What did Allstate file?</button><button type="button">What would +9.8% do to our book?</button></div>
+ </div>
+</section>
 
-    <section class="faq wrap" id="faq">
-      <h2>Questions</h2>
-      <div>
-        <details>
-          <summary>Which filings can I search?</summary>
-          <p>Search indexed property and casualty rate filings by insurer, product, or SERFF tracking number. We’re building the index one market at a time. Your workspace shows which records it covers and when they were last updated.</p>
-        </details>
-        <details>
-          <summary>Can I check the original documents?</summary>
-          <p>Yes. Open a citation to see the filing record or the page of an indexed exhibit or order. When the index has only a summary record, you can check the reported figures there.</p>
-        </details>
-        <details>
-          <summary>Can I work with my own documents?</summary>
-          <p>Attach a text-based PDF, CSV, Markdown, or plain-text file and ask your agent to compare it with a filing. You can come back to a saved conversation and pick up where you left off.</p>
-        </details>
-        <details>
-          <summary>How do I get access?</summary>
-          <p><a href="https://app.prahaasnukala.com/access#request">Request access</a> or ask your workspace administrator for an invitation. If you already have access, <a href="https://app.prahaasnukala.com/sign-in">sign in</a> with your invited account or one-time code.</p>
-        </details>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Filing</a>
-      <a href="#research">Research</a><a href="#monitoring">Carrier alerts</a><a href="#scenarios">Scenarios</a><a href="#faq">FAQ</a>
-      <a href="https://app.prahaasnukala.com/sign-in">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-  </footer>
-</body>
-</html>
+<section class="sec" id="dislocation">
+ <div class="rv"><div class="idx m0"><span class="lab">03</span><span class="r"></span><span class="lab">Dislocation</span></div>
+ <h2>See who your change moves.</h2><p class="s">Model a similar filing on a sample book or your own CSV before renewal. Drag to try it.</p></div>
+ <div class="card disl rv" id="dcard">
+  <div class="dtop"><div><div class="lab">Scenario</div><div class="scen">Base rate change · Homeowners · TX</div></div>
+   <div class="kpis"><div class="kpi"><div class="lab">Policies</div><div class="v">4,200</div></div><div class="kpi"><div class="lab">Over +15%</div><div class="v accent" id="k1">0</div></div><div class="kpi"><div class="lab">Revenue</div><div class="v" id="k2">+$0.0M</div></div></div></div>
+  <div class="ctl"><label class="lab" for="rate">Rate change</label><input type="range" id="rate" min="2" max="18" step="0.1" value="9.8"><output id="ro">+9.8%</output></div>
+  <div class="cols" id="cols"></div>
+  <div class="ax" id="ax"></div>
+ </div>
+</section>
+
+<div class="steps rv">
+ <div class="step"><span class="lab">04 · Watch</span><h3>Every filing, as it lands.</h3><p>Follow competitors on a watchlist and see their new Texas filings.</p></div>
+ <div class="step"><span class="lab">05 · Ask</span><h3>Answers with sources.</h3><p>Every answer links back to the filing, memo and exhibit pages.</p></div>
+ <div class="step"><span class="lab">06 · Model</span><h3>Your book, before renewal.</h3><p>Who moves, how far, and what it does to revenue. Sample book or your CSV.</p></div>
+</div>
+
+<section class="close rv" id="access">
+ <span class="lab">Filing</span>
+ <h2>Every rate filing, answered.</h2>
+ <div class="cta"><a class="btn lg" href="https://app.prahaasnukala.com/access#request">Request access</a></div>
+</section>
+<footer><span>© 2026 Filing</span><span>Texas filings · Sample policy book</span></footer>
+</div>
+<script src="/landing.js?v=2"></script>
+</body></html>
